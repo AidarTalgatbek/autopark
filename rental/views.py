@@ -94,7 +94,7 @@ def payment_page(request, booking_id):
                 payment.provider_response = "demo_declined"
                 payment.save()
                 messages.error(request, "Платёж отклонён (демо). Используйте тестовую карту 4242 4242 4242 4242.")
-                return render(request, "payment_demo.html", {"form": form, "booking": booking, "payment": payment})
+                return render(request, "rental/payment_page.html", {"form": form, "booking": booking, "payment": payment})
     else:
         form = DemoPaymentForm()
 
